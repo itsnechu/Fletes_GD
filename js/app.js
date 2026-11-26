@@ -12,6 +12,12 @@ function contexto(vistaInicial = 'home') {
             licencia: ''
         },
 
+        editando_chofer: {
+            id: null,
+            nombre: '',
+            licencia: ''
+        },
+
         nueva_unidad: {
             placa: '',
             marca: '',
@@ -19,7 +25,22 @@ function contexto(vistaInicial = 'home') {
             year: ''
         },
 
+        editando_unidad: {
+            id: null,
+            placa: '',
+            marca: '',
+            modelo: '',
+            year: ''
+        },
+
         nuevo_cliente: {
+            razon_social: '',
+            rfc: '',
+            email: ''
+        },
+
+        editando_cliente: {
+            id: null,
             razon_social: '',
             rfc: '',
             email: ''
@@ -94,6 +115,42 @@ function contexto(vistaInicial = 'home') {
             }
         },
 
+        seleccionar_chofer(chofer) {
+            this.editando_chofer = { ...chofer };
+        },
+
+        async editar_chofer() {
+            try {
+                const res = await fetch('api/api_choferes.php', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(this.editando_chofer)
+                });
+
+                if (res.ok) {
+                    this.editando_chofer = { id: null, nombre: '', licencia: '' };
+                    await this.cargar_choferes();
+                }
+            } catch (e) {
+                console.error("Error al editar chofer:", e);
+            }
+        },
+
+        async eliminar_chofer(id) {
+            if (!confirm("¿Estás seguro de eliminar este chofer?")) return;
+            try {
+                const res = await fetch(`api/api_choferes.php?id=${id}`, {
+                    method: 'DELETE'
+                });
+
+                if (res.ok) {
+                    await this.cargar_choferes();
+                }
+            } catch (e) {
+                console.error("Error al eliminar chofer:", e);
+            }
+        },
+
         async agregar_unidad() {
             try {
                 const res = await fetch('api/api_unidades.php', {
@@ -111,6 +168,42 @@ function contexto(vistaInicial = 'home') {
             }
         },
 
+        seleccionar_unidad(unidad) {
+            this.editando_unidad = { ...unidad };
+        },
+
+        async editar_unidad() {
+            try {
+                const res = await fetch('api/api_unidades.php', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(this.editando_unidad)
+                });
+
+                if (res.ok) {
+                    this.editando_unidad = { id: null, placa: '', marca: '', modelo: '', year: '' };
+                    await this.cargar_unidades();
+                }
+            } catch (e) {
+                console.error("Error al editar unidad:", e);
+            }
+        },
+
+        async eliminar_unidad(id) {
+            if (!confirm("¿Estás seguro de eliminar esta unidad?")) return;
+            try {
+                const res = await fetch(`api/api_unidades.php?id=${id}`, {
+                    method: 'DELETE'
+                });
+
+                if (res.ok) {
+                    await this.cargar_unidades();
+                }
+            } catch (e) {
+                console.error("Error al eliminar unidad:", e);
+            }
+        },
+
         async agregar_cliente() {
             try {
                 const res = await fetch('api/api_clientes.php', {
@@ -125,6 +218,42 @@ function contexto(vistaInicial = 'home') {
                 }
             } catch (e) {
                 console.error("Error al registrar cliente:", e);
+            }
+        },
+
+        seleccionar_cliente(cliente) {
+            this.editando_cliente = { ...cliente };
+        },
+
+        async editar_cliente() {
+            try {
+                const res = await fetch('api/api_clientes.php', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(this.editando_cliente)
+                });
+
+                if (res.ok) {
+                    this.editando_cliente = { id: null, razon_social: '', rfc: '', email: '' };
+                    await this.cargar_clientes();
+                }
+            } catch (e) {
+                console.error("Error al editar cliente:", e);
+            }
+        },
+
+        async eliminar_cliente(id) {
+            if (!confirm("¿Estás seguro de eliminar este cliente?")) return;
+            try {
+                const res = await fetch(`api/api_clientes.php?id=${id}`, {
+                    method: 'DELETE'
+                });
+
+                if (res.ok) {
+                    await this.cargar_clientes();
+                }
+            } catch (e) {
+                console.error("Error al eliminar cliente:", e);
             }
         },
 
