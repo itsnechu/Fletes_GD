@@ -11,18 +11,18 @@
 </head>
 <body x-data="contexto('home')">
     <aside>
-        <button @click="$router.navigate('/')">Inicio</button>
-        <button @click="$router.navigate('/unidades')">Unidades</button>
-        <button @click="$router.navigate('/choferes')">Choferes</button>
-        <button @click="$router.navigate('/clientes')">Clientes</button>
-        <button @click="$router.navigate('/fletes')">Fletes</button>
+        <button @click="$router.navigate('\')">Inicio</button>
+        <button @click="$router.navigate('\unidades')">Unidades</button>
+        <button @click="$router.navigate('\choferes')">Choferes</button>
+        <button @click="$router.navigate('\clientes')">Clientes</button>
+        <button @click="$router.navigate('\fletes')">Fletes</button>
     </aside>
     <main>
-        <template x-route="/" x-template="templates/homeView.html"></template>
-        <template x-rote="/unidades" x-template="templates/unidadesView.html"></template>
-        <template x-rote="/choferes" x-template="templates/choferesView.html"></template>
-        <template x-rote="/clientes" x-template="templates/clientesView.html"></template>
-        <template x-rote="/fletes" x-template="templates/fletesView.html"><template>
+        <template x-route="\" x-template="templates\homeView.html"></template>
+        <template x-rote="\unidades" x-template="templates\unidadesView.html"></template>
+        <template x-rote="\choferes" x-template="templates\choferesView.html"></template>
+        <template x-rote="\clientes" x-template="templates\clientesView.html"></template>
+        <template x-rote="\fletes" x-template="templates\fletesView.html"><template>
     </main>
 </body>
 </html>
