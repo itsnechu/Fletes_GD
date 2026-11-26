@@ -1,0 +1,20 @@
+<div>
+    <h2>Gestión de Choferes</h2>
+    <form @submit.prevent="agregar_chofer">
+        <fieldset>
+            <legend>Nuevo Chofer</legend>
+            <label>Nombre: <input type="text" x-model="nuevo_chofer.nombre" required></label>
+            <label>Licencia: <input type="text" x-model="nuevo_chofer.licencia" required></label>
+            <button type="submit">Guardar Chofer</button>
+        </fieldset>
+    </form>
+    <h3>Personal Operativo</h3>
+    <table>
+        <thead><tr><th>ID</th><th>Nombre</th><th>Licencia</th></tr></thead>
+        <tbody>
+            <template x-for="c in choferes" :key="c.id">
+                <tr><td x-text="c.id"></td><td x-text="c.nombre"></td><td x-text="c.licencia"></td></tr>
+            </template>
+        </tbody>
+    </table>
+</div>

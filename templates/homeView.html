@@ -1,0 +1,40 @@
+<div>
+	<h2> Fletes Gipsy Danger</h2>
+	<p>Gipsy es analógico, nuclear.</p>
+
+	<h3>Fletes en tránsito</h3>
+	<div class="fletes_en_proceso">
+		<template x-for="f in fletes.filter(item => item.status === 'en tránsito').slice(0, 3)" :key="f.id">
+			<div class="tarjeta_activa">
+				<div class="datos_flete">
+					<strong x-text="f.origen + ' ➔ ' + f.destino"></strong>
+					<span x-text="'Tarifa: ' + formato_dinero(f.tarifa)"></span>
+					<small x-text="'Cliente: ' + (f.cliente || 'sin asignar')"></small>
+					<small x-text="'Chofer: ' + (f.chofer || 'Sin asignar')"></small>
+					<small x-show="f.unidad || f.placa" x-text="'Unidad: ' + (f.unidad || f.placa)"></small>
+				</div>
+				<button type="button" class="boton_entregar" @click="cambiar_estatus(f.id, 'entregado')">Flete entregado</button>
+			</div>
+		</template>
+		<p x-show="fletes.filter(item => item.status === 'en tránsito').length === 0">No hay fletes en tránsito</p>
+	</div>
+
+	<div class="seccion_ultimos_fletes">
+		<h3>Últimos fletes entregados</h3>
+
+		<div class="lista_fletes_terminados">
+			<template x-for="f in fletes.filter(item => item.estatus === 'entregado').slice(0, 5)" : key="f.id">
+				<div class="fila_terminada">
+					<div>
+						<strong x-text="f.origen + ' ➔ ' + f.destino"></strong>
+						<span x-text="' | ' + formato_dinero(f.tarifa)"></span>
+					</div>
+					<div>
+						<small x-text="'Cliente: ' + (f.cliente || 'N/A') + ' | Chofer: ' + (f.chofer || 'Sin asignar')"></small>
+					</div>
+				</div>
+			</template>
+			<p x-show="fletes.filter(item => item.estatus === 'entregado').length === 0">Aún no hay fletes entregados</p>
+		</div>
+	</div>
+</div>

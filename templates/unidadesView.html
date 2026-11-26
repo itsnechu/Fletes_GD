@@ -1,0 +1,22 @@
+<div>
+    <h2>Gestión de Unidades</h2>
+    <form @submit.prevent="agregar_unidad">
+        <fieldset>
+            <legend>Nueva Unidad</legend>
+            <label>Placa: <input type="text" x-model="nueva_unidad.placa" required></label>
+            <label>Marca: <input type="text" x-model="nueva_unidad.marca" required></label>
+            <label>Modelo: <input type="text" x-model="nueva_unidad.modelo" required></label>
+            <label>Año: <input type="number" x-model="nueva_unidad.year" required></label>
+            <button type="submit">Guardar Unidad</button>
+        </fieldset>
+    </form>
+    <h3>Flota Actual</h3>
+    <table>
+        <thead><tr><th>ID</th><th>Placa</th><th>Marca</th><th>Modelo</th><th>Año</th></tr></thead>
+        <tbody>
+            <template x-for="u in unidades" :key="u.id">
+                <tr><td x-text="u.id"></td><td x-text="u.placa"></td><td x-text="u.marca"></td><td x-text="u.modelo"></td><td x-text="u.year"></td></tr>
+            </template>
+        </tbody>
+    </table>
+</div>

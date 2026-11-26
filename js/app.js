@@ -307,6 +307,20 @@ function contexto(vistaInicial = 'home') {
 
         formato_dinero(cantidad) {
             return Number(cantidad).toLocaleString("es-MX", { style: "currency", currency: "MXN" });
+        },
+
+        choferes_disponibles(){
+            const ocupados = this.fletes
+                .filter(f => f.status === 'en tránsito')
+                .map(f => Number(f.chofer_id));
+            return this.choferes.filter(c => !ocupados.includes(Number(c.id)));
+        },
+
+        unidades_disponibles(){
+            const ocupadas = this.fletes
+                .filter(f => f.status === 'en tránsito')
+                .map(f => Number(f.unidad_id));
+            return this.unidades.filter(u => !ocupadas.includes(Number(u.id)));
         }
     };
 }
