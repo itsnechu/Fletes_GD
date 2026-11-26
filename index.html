@@ -6,23 +6,25 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css">
     <link rel="stylesheet" href="css/estilo.css">
     <script src="js/app.js" defer></script>
+    <script src="https://unpkg.com/@shaun/alpinejs-router@1.x.x/dist/cdn.min.js" defer></script>
     <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
     <title>FLETES GIPSY DANGER</title>
 </head>
 <body x-data="contexto('home')">
     <aside>
-        <button @click="$router.navigate('\')">Inicio</button>
-        <button @click="$router.navigate('\unidades')">Unidades</button>
-        <button @click="$router.navigate('\choferes')">Choferes</button>
-        <button @click="$router.navigate('\clientes')">Clientes</button>
-        <button @click="$router.navigate('\fletes')">Fletes</button>
+        <button @click="$router.push('/')">Inicio</button>
+        <button @click="$router.push('/unidades')">Unidades</button>
+        <button @click="$router.push('/choferes')">Choferes</button>
+        <button @click="$router.push('/clientes')">Clientes</button>
+        <button @click="$router.push('/fletes')">Fletes</button>
+        <a href="/unidades" x-link>dkjhskjhk</a>
     </aside>
     <main>
-        <template x-route="\" x-template="templates\homeView.html"></template>
-        <template x-rote="\unidades" x-template="templates\unidadesView.html"></template>
-        <template x-rote="\choferes" x-template="templates\choferesView.html"></template>
-        <template x-rote="\clientes" x-template="templates\clientesView.html"></template>
-        <template x-rote="\fletes" x-template="templates\fletesView.html"><template>
+        <template x-route="/"         template="./templates/homeView.html"></template>
+        <template x-route="/unidades" template="./templates/unidadesView.html"></template>
+        <template x-route="/choferes" template="./templates/choferesView.html"></template>
+        <template x-route="/clientes" template="./templates/clientesView.html"></template>
+        <template x-route="/fletes"   template="./templates/fletesView.html"><template>
     </main>
 </body>
 </html>
